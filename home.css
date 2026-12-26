@@ -1,0 +1,151 @@
+/* 소개 페이지. 외부 글꼴과 스크립트는 쓰지 않는다. */
+:root { color-scheme: light; --paper: #fcf7f0; --ink: #172839; --soft: #5b6879; --blue: #155eef; --line: #d9cdb9; --side: max(1.25rem, calc((100vw - 68rem) / 2)); }
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.7 Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: break-word; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+ul, dl { padding: 0; list-style: none; }
+header, section, footer { padding-left: var(--side); padding-right: var(--side); }
+h1, h2 { font-weight: 800; letter-spacing: -.05em; line-height: 1.16; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+p, dd { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+small, .note { font-size: .9375rem; color: var(--soft); }
+
+header { display: flex; align-items: center; justify-content: space-between; padding-top: 1.5rem; }
+header img { width: 11.25rem; }
+header a, footer a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2rem; align-items: start; padding-top: clamp(2.5rem, 6vw, 5rem); }
+/* 풍경의 땅을 딛고 선다. */
+.hero .phone { z-index: 2; align-self: end; height: 38rem; margin-bottom: -20.6rem; border-radius: 3rem 3rem 0 0; overflow: hidden; }
+.hero .phone img { border-radius: 2.65rem 2.65rem 0 0; }
+h1 { font-size: clamp(2.875rem, 9.4vw, 6.75rem); line-height: 1.06; letter-spacing: -.065em; }
+.hero p { margin-top: 1.75rem; font-size: 1.1875rem; max-width: 31rem; }
+/* 앱 시작 화면의 풍경. 땅의 높이는 그림 아래에서 16/166 지점이다. */
+.scene { position: relative; z-index: 1; height: 21rem; margin-top: 1rem; background: url(img/near.svg) 40% 100% / auto 15rem repeat-x, url(img/far.svg) 20% 100% / auto 18rem repeat-x; }
+.scene img { position: absolute; left: calc(var(--side) + min(46vw, 34rem)); bottom: -.6rem; width: 15rem; }
+
+/* 펼친 여행 가방. 왼쪽은 챙긴 것, 오른쪽은 아직 빈 칸이다. */
+.pack { padding-top: 6rem; }
+.pack h2 { font-size: clamp(2rem, 5.2vw, 3.75rem); }
+.case { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 5rem; padding: 1.1rem; border-radius: 3.25rem; background: linear-gradient(90deg, #0f49c4, #0f49c4) center / 1.1rem 100% no-repeat, var(--blue); box-shadow: 0 1.75rem 3rem -1rem rgb(21 60 150 / .4); }
+.case::before { content: ""; position: absolute; left: 25%; bottom: 100%; width: 9rem; height: 2.6rem; translate: -50% 0; border: .8rem solid #0f49c4; border-bottom: 0; border-radius: 1.6rem 1.6rem 0 0; }
+.case::after { content: ""; position: absolute; z-index: -1; inset: auto 9% -1.1rem; height: 2.4rem; background: radial-gradient(circle, #8593a8 .4rem, #22303f .45rem 1.2rem, #0000 1.25rem) 0 0 / 2.4rem 2.4rem no-repeat, radial-gradient(circle, #8593a8 .4rem, #22303f .45rem 1.2rem, #0000 1.25rem) 100% 0 / 2.4rem 2.4rem no-repeat; }
+.half { display: flex; flex-direction: column; padding: 1.75rem 2rem 2.25rem; border-radius: 2.3rem; }
+.half h3 { font-size: 1rem; }
+.half.done { background: repeating-linear-gradient(45deg, #fff3dc 0 1.4rem, #ffefd2 1.4rem 2.8rem); }
+.done ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 1.25rem; margin-top: 1.25rem; }
+.done li { width: 8.25rem; text-align: center; font-weight: 700; }
+.done svg { width: 100%; rotate: var(--r); filter: drop-shadow(0 .3rem .35rem rgb(80 50 10 / .25)); margin-bottom: .35rem; }
+.half.todo { color: #fff; background: #2b6df3; }
+.todo ul { flex: 1; display: grid; gap: .8rem; margin-top: 1.25rem; }
+.todo li { display: flex; align-items: center; gap: 1.25rem; padding: .85rem 1.4rem; border: 2.5px dashed #a9c6ff; border-radius: 1.6rem; }
+.todo svg { flex: none; width: 4.5rem; }
+.todo b { display: block; font-size: 1.375rem; letter-spacing: -.03em; line-height: 1.4; }
+.pack .note { margin-top: 2.75rem; text-align: center; }
+.phone { position: relative; padding: .4rem; border-radius: 3.3rem; background: #10151c; }
+.phone img { width: 100%; border-radius: 2.95rem; }
+.phone::after { content: ""; position: absolute; left: 50%; top: 2.9%; width: 21%; aspect-ratio: 3.4; transform: translateX(-50%); border-radius: 2rem; background: #000; }
+
+.ask { padding-top: 8rem; }
+.form { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: .9rem; margin: 2rem 0 1.5rem; }
+.form div { padding: 1.4rem 1.75rem 1rem; border-radius: 2rem; background: #fff; box-shadow: 0 .4rem 1.4rem rgb(90 70 35 / .09); }
+.form dt { font-weight: 600; color: var(--soft); }
+.form dd { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; color: #cfc6b8; }
+.form .key { position: relative; background: #dfeaff; }
+.form .key dt, .form .key dd { color: var(--blue); }
+.form img { position: absolute; right: 1.25rem; bottom: 0; width: min(46%, 11rem); }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 3rem; }
+.more dt { font-size: 1.375rem; font-weight: 800; letter-spacing: -.03em; }
+.more dd { margin-top: .35rem; }
+.ask .note { margin-top: 2.5rem; }
+
+.scan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; align-items: center; padding-top: 8rem; }
+.scan p { margin-top: 1rem; }
+mark { background: #ffe14d; color: inherit; padding: .04em .18em; margin: 0 -.18em; }
+.ticket { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; background: #fff; border-radius: 1.4rem; box-shadow: 0 .4rem 1.4rem rgb(90 70 35 / .09); transform: rotate(-2deg); }
+.ticket > div { padding: 1.4rem 1.6rem; }
+.ticket > div + div { border-left: 2px dashed var(--line); font-size: .8125rem; color: var(--soft); }
+.leg { display: flex; justify-content: space-between; font-size: 2rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.3; }
+.leg + small { display: flex; justify-content: space-between; }
+.ticket small + .leg { margin-top: 1.4rem; }
+
+.gate { margin-top: 8rem; padding-top: 5rem; background: var(--blue); color: #fff; display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 5rem; overflow: hidden; }
+.gate .phone { height: 33rem; border-radius: 3.3rem 3.3rem 0 0; overflow: hidden; }
+.gate h2 { font-size: clamp(2.25rem, 5.4vw, 4rem); }
+.gate p { margin-top: 1.5rem; max-width: 27rem; }
+.gate .words { align-self: center; padding-bottom: 4rem; }
+.gate small { display: block; margin-top: 1.5rem; color: #d5e2ff; max-width: 27rem; }
+
+.back { padding-top: 7rem; }
+.back p { margin-top: 1rem; max-width: 34rem; }
+.sheet { margin: 2rem calc(-1 * var(--side)) 0; view-timeline: --sheet; overflow-x: clip; }
+.sheet ul { display: flex; padding: 1.25rem 1rem; overflow-x: auto; scrollbar-width: none; }
+.sheet ul:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.sheet li { position: relative; flex: none; width: 10.5rem; margin: 0 -.15rem; transform: rotate(-3deg); }
+.sheet li:nth-child(3n) { transform: translateY(.6rem) rotate(4deg); }
+.sheet li:nth-child(4n+2) { transform: translateY(-.4rem) rotate(1.5deg); }
+.sheet li:nth-child(5n) { transform: translateY(.3rem) rotate(-5deg); }
+/* 페이지를 내리면 두 줄이 서로 반대로 흐른다. 지원하지 않는 브라우저와 동작 줄이기에서는 손으로 넘긴다. */
+@supports (animation-timeline: --sheet) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet ul { width: max-content; overflow: visible; animation: slide linear both; animation-timeline: --sheet; }
+    .sheet ul + ul { animation-direction: reverse; }
+  }
+}
+@keyframes slide { to { transform: translateX(calc(100vw - 100%)); } }
+.sheet img { width: 100%; filter: drop-shadow(0 2px 3px rgb(60 45 25 / .28)); }
+.sheet span { position: absolute; inset: auto 0 5.5%; text-align: center; font-size: clamp(.75rem, 1.05vw, .875rem); font-weight: 700; line-height: 1.3; }
+
+.map { margin-top: 6rem; background: #142c4b; color: #fff; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); padding-right: 0; align-items: center; }
+.map img { width: 100%; }
+.map div { padding: 3rem 2.5rem 3rem 0; }
+.map p { margin-top: 1rem; }
+
+.fine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; padding-top: 5rem; padding-bottom: 4rem; font-size: .9375rem; }
+.fine b { display: block; font-size: 1.0625rem; }
+.fine p { color: var(--soft); }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; padding-bottom: 2.5rem; font-size: .9375rem; color: var(--soft); }
+footer img { width: 2.75rem; }
+footer p { margin-left: auto; }
+
+@media (max-width: 52rem) {
+  .hero, .case, .scan, .gate, .map, .more, .fine { grid-template-columns: minmax(0, 1fr); }
+  .scene { height: 15rem; background-size: auto 10.5rem, auto 12.5rem; }
+  .scene img { left: auto; right: .5rem; width: 10rem; bottom: -.4rem; }
+  .hero .phone { width: 12rem; height: 24rem; margin: 0 0 -14.4rem; border-radius: 2.1rem 2.1rem 0 0; padding: .3rem; }
+  .hero .phone img { border-radius: 1.8rem 1.8rem 0 0; }
+  .pack { padding-top: 4.5rem; }
+  .case { margin-top: 4rem; border-radius: 2.5rem; background: var(--blue); padding: .8rem; gap: .8rem; }
+  .case::before { left: 50%; }
+  .half { padding: 1.4rem 1rem 1.6rem; border-radius: 1.9rem; }
+  .done ul { gap: .9rem .6rem; }
+  .done li { width: 5.3rem; font-size: .9375rem; }
+  .todo svg { width: 3.4rem; }
+  .todo li { padding: .75rem 1rem; gap: .9rem; }
+  .todo b { font-size: 1.1875rem; }
+  .phone { width: min(100%, 19rem); margin: 0 auto; border-radius: 3rem; }
+  .phone img { border-radius: 2.6rem; }
+  .ask, .scan { padding-top: 5.5rem; }
+  .form { gap: .5rem; }
+  .form div { padding: .9rem 1rem .5rem; border-radius: 1.4rem; }
+  .form img { right: .4rem; width: 52%; }
+  .more { gap: 1.75rem; margin-top: 2.25rem; }
+  .scan { gap: 2.5rem; }
+  .ticket { grid-template-columns: minmax(0, 1fr); }
+  .ticket > div { padding: 1.2rem 1.25rem; }
+  .ticket > div + div { display: none; }
+  .leg { font-size: 1.625rem; }
+  .gate { margin-top: 5.5rem; padding-top: 4rem; gap: 2.5rem; }
+  .gate .words { order: -1; padding: 0; }
+  .gate .phone { height: 27rem; border-radius: 3rem 3rem 0 0; }
+  .back { padding-top: 4.5rem; }
+  .sheet li { width: 8.25rem; }
+  .sheet span { font-size: .8125rem; }
+  .map { margin-top: 4rem; padding-left: 0; }
+  .map div { padding: 3.5rem 1.25rem 1.5rem; }
+  .fine { gap: 1.75rem; padding-top: 3.5rem; }
+  footer p { margin-left: 0; width: 100%; }
+}
