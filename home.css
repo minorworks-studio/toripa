@@ -23,6 +23,9 @@ header a, footer a { display: inline-flex; align-items: center; min-height: 2.75
 .hero .phone img { border-radius: 2.65rem 2.65rem 0 0; }
 h1 { font-size: clamp(2.875rem, 9.4vw, 6.75rem); line-height: 1.06; letter-spacing: -.065em; }
 .hero p { margin-top: 1.75rem; font-size: 1.1875rem; max-width: 31rem; }
+.get { display: inline-flex; align-items: center; min-height: 3.75rem; margin-top: 1.75rem; padding: 0 2rem; border-radius: 2rem; background: var(--blue); color: #fff; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.get:hover { background: #0f49c4; }
+.hero small { display: block; margin-top: .75rem; }
 /* 앱 시작 화면의 풍경. 땅의 높이는 그림 아래에서 16/166 지점이다. */
 .scene { position: relative; z-index: 1; height: 21rem; margin-top: 1rem; background: url(img/near.svg) 40% 100% / auto 15rem repeat-x, url(img/far.svg) 20% 100% / auto 18rem repeat-x; }
 .scene img { position: absolute; left: calc(var(--side) + min(46vw, 34rem)); bottom: -.6rem; width: 15rem; }
@@ -104,6 +107,8 @@ mark { background: #ffe14d; color: inherit; padding: .04em .18em; margin: 0 -.18
 .map div { padding: 3rem 2.5rem 3rem 0; }
 .map p { margin-top: 1rem; }
 
+.last { padding-top: 6rem; text-align: center; }
+
 .fine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; padding-top: 5rem; padding-bottom: 4rem; font-size: .9375rem; }
 .fine b { display: block; font-size: 1.0625rem; }
 .fine p { color: var(--soft); }
@@ -146,6 +151,7 @@ footer p { margin-left: auto; }
   .sheet span { font-size: .8125rem; }
   .map { margin-top: 4rem; padding-left: 0; }
   .map div { padding: 3.5rem 1.25rem 1.5rem; }
+  .last { padding-top: 4.5rem; }
   .fine { gap: 1.75rem; padding-top: 3.5rem; }
   footer p { margin-left: 0; width: 100%; }
 }
